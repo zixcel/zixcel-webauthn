@@ -61,3 +61,47 @@ Schema definitions in the map remain owned by their canonical validator and
 consumers. An absent schema file means no separate schema file is declared; it does
 not mean the runtime interface has no validation. Do not introduce another common
 schema solely to mirror an implementation type.
+
+
+## WebAuthn shared Rust OSS policy canary
+
+`OSS policy / repository-policy` uses the immutable shared repository-security
+source at [`72e9c2d502122903e8b273ecd0fd3307ff048e05`](https://github.com/zixcel/zixcel-repository-security/commit/72e9c2d502122903e8b273ecd0fd3307ff048e05).
+The compatibility entry is `check-oss-policy --topology-v1 --root ROOT`:
+`topology-v1` names the shared legacy-checker profile, not a dependency on the
+Topology product. ROOT is the WebAuthn checkout. The WebAuthn legacy entry,
+modules and regression tests have the same policy behavior as this profile:
+Apache-2.0, required community files, root npm/Cargo/Python manifest declarations,
+tracked local/generated data rejection and exact vendor archive exceptions.
+Declared-license/source-file overrides remain ignored by this entry; child
+manifests are not recursively added to its scope.
+
+The transition oracle applies the existing 87-case shared regression corpus to
+WebAuthn's own Python entry, also under Python optimization. It requires identical
+permit/deny, exit codes and stdout. Exactly three malformed JSON/TOML cases use
+fixed stderr (`Invalid package.json`, `Invalid OSS policy JSON`,
+`Invalid manifest TOML`), still rejecting with exit 1 and empty stdout; the
+remaining 84 cases require byte-exact output. See the pinned shared
+[diagnostic contract](https://github.com/zixcel/zixcel-repository-security/blob/72e9c2d502122903e8b273ecd0fd3307ff048e05/docs/topology-policy-diagnostics.md).
+
+The job builds with Rust 1.97.1 and the committed shared lock, audits that lock
+with warnings denied using checksum-pinned cargo-audit, runs the shared CLI
+regression test and Clippy with warnings denied, then checks this checkout.
+The two checkouts disable persisted credentials. Existing triggers, required
+check identity and contents-read permission are preserved; the policy timeout
+increases from five to ten minutes for the pinned source build. Its build target
+is initialized at runtime through GITHUB_ENV. No mutable source ref or external
+binary publication is required.
+
+Only the dedicated OSS-policy Python entry, modules, tests, mypy requirements
+and policy-specific Dependabot pip entry are removed. The npm release plan,
+archive binding, stage notification Python programs and their tests remain.
+Version-tag and manual npm publication triggers, artifact preparation,
+reconciliation, package manifests/locks and browser-package verification remain
+owned by WebAuthn and unchanged. This is not complete Python retirement, a
+package release, deployment or proof that hosted CI has passed.
+
+The source map is regenerated from WebAuthn's own declared workflow files.
+Local parity and package checks are transition evidence; the exact hosted
+policy and Typed browser package checks must be verified before adoption,
+including the ten-minute policy budget and public shared-source/download path.
