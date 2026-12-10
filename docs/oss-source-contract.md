@@ -66,7 +66,7 @@ schema solely to mirror an implementation type.
 ## WebAuthn shared Rust OSS policy canary
 
 `OSS policy / repository-policy` uses the immutable shared repository-security
-source at [`39a04b515950173bb51c3289fe49b025e81b9789`](https://github.com/zixcel/zixcel-repository-security/commit/39a04b515950173bb51c3289fe49b025e81b9789).
+source at [`72e9c2d502122903e8b273ecd0fd3307ff048e05`](https://github.com/zixcel/zixcel-repository-security/commit/72e9c2d502122903e8b273ecd0fd3307ff048e05).
 The compatibility entry is `check-oss-policy --topology-v1 --root ROOT`:
 `topology-v1` names the shared legacy-checker profile, not a dependency on the
 Topology product. ROOT is the WebAuthn checkout. The WebAuthn legacy entry,
@@ -82,7 +82,7 @@ permit/deny, exit codes and stdout. Exactly three malformed JSON/TOML cases use
 fixed stderr (`Invalid package.json`, `Invalid OSS policy JSON`,
 `Invalid manifest TOML`), still rejecting with exit 1 and empty stdout; the
 remaining 84 cases require byte-exact output. See the pinned shared
-[diagnostic contract](https://github.com/zixcel/zixcel-repository-security/blob/39a04b515950173bb51c3289fe49b025e81b9789/docs/topology-policy-diagnostics.md).
+[diagnostic contract](https://github.com/zixcel/zixcel-repository-security/blob/72e9c2d502122903e8b273ecd0fd3307ff048e05/docs/topology-policy-diagnostics.md).
 
 The job builds with Rust 1.97.1 and the committed shared lock, audits that lock
 with warnings denied using checksum-pinned cargo-audit, runs the shared CLI
